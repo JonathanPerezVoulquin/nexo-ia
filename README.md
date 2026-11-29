@@ -2,35 +2,35 @@
 
 Repositorio central de documentación, coordinación y desarrollo de OficioOS.
 
-## Objetivo
-Construir una plataforma SaaS multiempresa para pequeñas y medianas empresas de servicios a domicilio. La primera implementación piloto será Advance Clean (limpieza de sillones, alfombras, colchones y tapizados), con un núcleo configurable para otros rubros.
+## Autoridad documental
+El **Documento Maestro vigente de Nexo IA** es la máxima autoridad estratégica y funcional y coordina todo el proyecto. Ninguna Skill, regla operativa, rama o decisión individual puede contradecirlo.
 
-## Estado del repositorio
-Este repositorio contiene la base documental y el protocolo de trabajo. No representa todavía una aplicación desplegable ni certifica que exista infraestructura productiva.
+Lectura obligatoria:
+1. Documento Maestro vigente.
+2. docs/REGLAS_GLOBALES.md.
+3. docs/PROTOCOL_COORDINATION.md.
+4. docs/COMUNICACION_ENTRE_AGENTES.md.
+5. Skill y especificación del rol correspondiente.
+
+## Objetivo
+Construir una plataforma SaaS multiempresa para pequeñas y medianas empresas de servicios a domicilio. Primera implementación piloto: Advance Clean, con un núcleo configurable para otros rubros.
 
 ## Estructura
-- `docs/`: visión, arquitectura, decisiones y coordinación.
-- `agents/backend/`: alcance y reglas del agente backend.
-- `agents/frontend/`: alcance y reglas del agente frontend/diseño.
-- `contracts/`: contratos API compartidos.
-- `templates/`: plantillas para tareas, decisiones y handoffs.
+- docs/: visión, reglas, comunicación, decisiones y estado.
+- agents/backend/: alcance y reglas del agente backend.
+- agents/frontend/: alcance y reglas del agente frontend/diseño.
+- contracts/: contratos API compartidos.
+- templates/: plantillas para tareas, decisiones y handoffs.
 
 ## Ramas
-- `main`: documentación común aprobada y referencia estable.
-- `backend`: trabajo del agente backend; se integra a `main` mediante Pull Request.
-- `frontend`: trabajo del agente frontend/diseño; se integra a `main` mediante Pull Request.
+- main: documentación común aprobada y referencia estable.
+- backend: trabajo del agente backend; se integra mediante Pull Request.
+- frontend: trabajo del agente frontend/diseño; se integra mediante Pull Request.
 
-## Reglas esenciales
-1. Seguridad, privacidad e integridad de datos primero.
-2. Aislamiento multi-tenant obligatorio y probado en servidor.
-3. Backend en Python; TypeScript/React/Next.js como preferencia frontend; PostgreSQL como base relacional preferida.
-4. Monolito modular antes que microservicios prematuros.
-5. Ningún agente presume conocer cambios no documentados.
-6. `main` es la fuente de verdad aprobada. Las ramas de trabajo no se consideran integradas hasta mergear su PR.
-7. Nunca subir secretos, credenciales, datos reales de clientes ni archivos `.env`.
+## Coordinación
+Los chats no se envían mensajes automáticamente. Los agentes publican y consultan avances mediante GitHub Issues, commits, Pull Requests, handoffs, ADR y docs/WORK_STATUS.md. Cada agente consulta el repositorio al iniciar sesión y antes de cambios dependientes.
 
-## Cómo empezar
-Leer `docs/PROTOCOL_COORDINATION.md`, `docs/ARCHITECTURE_OVERVIEW.md` y el documento del rol correspondiente antes de modificar código o contratos.
+## Seguridad
+No subir secretos, credenciales, datos reales de clientes ni archivos .env. No desplegar ni ejecutar cambios productivos sensibles sin autorización explícita.
 
-## Idioma
-Documentación operativa en español. Identificadores técnicos y nombres de archivos en inglés cuando resulte conveniente.
+Documentación operativa en español.
